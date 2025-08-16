@@ -1,0 +1,63 @@
+import pygame
+import sys
+
+# Inicializa o Pygame
+pygame.init()
+
+# Configurações da janela
+LARGURA, ALTURA = 800, 600
+tela = pygame.display.set_mode((LARGURA, ALTURA))
+pygame.display.set_caption("Jogo 2D - Fase 1")
+
+# Cores
+BRANCO = (255, 255, 255)
+VERMELHO = (255, 0, 0)
+VERDE = (0, 255, 0)
+PRETO = (0, 0, 0)
+
+# Jogador
+jogador = pygame.Rect(100, 100, 50, 50)
+velocidade = 5
+
+# Meta
+meta = pygame.Rect(600, 400, 50, 50)
+
+# Fonte
+fonte = pygame.font.SysFont(None, 48)
+fase_completa = False
+
+# Loop principal
+clock = pygame.time.Clock()
+while True:
+    tela.fill(BRANCO)
+
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+
+    # Movimento
+    teclas = pygame.key.get_pressed()
+    if teclas[pygame.K_LEFT] or teclas[pygame.K_a]:
+        jogador.x -= velocidade
+    if teclas[pygame.K_RIGHT] or teclas[pygame.K_d]:
+        jogador.x += velocidade
+    if teclas[pygame.K_UP] or teclas[pygame.K_w]:
+        jogador.y -= velocidade
+    if teclas[pygame.K_DOWN] or teclas[pygame.K_s]:
+        jogador.y += velocidade
+
+    # Checar se tocou na meta
+    if jogador.colliderect(meta):
+        fase_completa = True
+
+    # Desenhar elementos
+    pygame.draw.rect(tela, VERMELHO, jogador)
+    pygame.draw.rect(tela, VERDE, meta)
+
+    if fase_completa:
+        texto = fonte.render("Fase Completa!", True, PRETO)
+        tela.blit(texto, (LARGURA//2 - texto.get_width()//2, ALTURA//2 - texto.get_height()//2))
+
+    pygame.display.update()
+    clock.tick(60)
